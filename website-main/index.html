@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TravelHub - Your Gateway to Amazing Adventures</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <div class="nav-brand">
+          <h1><i class="fas fa-globe"></i> TravelHub</h1>
+        </div>
+
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#home" class="nav-link" data-section="home">Home</a></li>
+          <li>
+            <a href="#tours" class="nav-link" data-section="tours">Tours</a>
+          </li>
+          <li>
+            <a href="#destinations" class="nav-link" data-section="destinations"
+              >Destinations</a
+            >
+          </li>
+          <li>
+            <a href="#itineraries" class="nav-link" data-section="itineraries"
+              >Itineraries</a
+            >
+          </li>
+          <li>
+            <a href="#contact" class="nav-link" data-section="contact"
+              >Contact</a
+            >
+          </li>
+        </ul>
+
+        <div class="nav-controls">
+          <div class="language-selector">
+            <select id="language-select" class="lang-select">
+              <option value="en">English</option>
+              <option value="es">Español</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+              <option value="ja">日本語</option>
+              <option value="zh">中文</option>
+              <option value="mn">Монгол</option>
+            </select>
+          </div>
+          
+          <!-- User Profile Dropdown -->
+          <div class="user-profile" id="user-profile" style="display: none;">
+            <button class="user-btn" id="user-btn">
+              <i class="fas fa-user-circle"></i>
+              <span id="user-name"></span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="user-dropdown" id="user-dropdown">
+              <a href="#" onclick="viewProfile(event)"><i class="fas fa-user"></i> My Profile</a>
+              <a href="#" onclick="viewBookings(event)"><i class="fas fa-calendar"></i> My Bookings</a>
+              <a href="#" onclick="userSettings(event)"><i class="fas fa-cog"></i> Settings</a>
+              <hr>
+              <a href="#" onclick="logout(event)" style="color: #ef4444;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+          </div>
+
+          <!-- Login Button (shown when not logged in) -->
+          <a href="login.html" class="btn-login" id="btn-login" style="padding: 0.7rem 1.2rem; background: linear-gradient(135deg, #3b82f6, #6366f1); color: white; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; display: inline-block;">
+            <i class="fas fa-sign-in-alt"></i> Login
+          </a>
+
+          <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1 class="hero-title" data-i18n="hero_title">
+            Discover Your Next Adventure
+          </h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            Explore the world's most beautiful destinations with exclusive
+            travel packages
+          </p>
+          <button class="cta-button" data-i18n="cta_explore">
+            Explore Now
+          </button>
+        </div>
+        <div class="hero-image">
+          <div class="hero-image-placeholder">
+            <i class="fas fa-mountain"></i>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <span></span>
+      </div>
+    </section>
+
+    <!-- Tours/Packages Section -->
+    <section class="tours" id="tours">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="tours_title">
+          Featured Travel Packages
+        </h2>
+        <p class="section-subtitle" data-i18n="tours_subtitle">
+          Choose from our carefully curated travel experiences
+        </p>
+      </div>
+
+      <div class="packages-grid">
+        <!-- Package 1 -->
+        <div class="package-card" data-package="1">
+          <div class="package-image-wrapper">
+            <div class="package-image">
+              <i class="fas fa-beach-umbrella"></i>
+            </div>
+          </div>
+          <div class="package-content">
+            <div class="package-tag" data-i18n="tag_tropical">
+              Tropical Paradise
+            </div>
+            <h3 class="package-name" data-i18n="package1_name">
+              Caribbean Island Escape
+            </h3>
+            <p class="package-description" data-i18n="package1_desc">
+              Experience pristine beaches, turquoise waters, and tropical
+              culture in the heart of the Caribbean.
+            </p>
+            <div class="package-details">
+              <span data-i18n="duration">Duration:</span>
+              <span data-i18n="package1_duration">7 Days</span> |
+              <span data-i18n="price">From:</span>
+              <span class="price">$1,299</span>
+            </div>
+            <ul class="package-features">
+              <li data-i18n="feature_beach">
+                <i class="fas fa-check"></i> Beach activities
+              </li>
+              <li data-i18n="feature_lodging">
+                <i class="fas fa-check"></i> 5-star lodging
+              </li>
+              <li data-i18n="feature_meals">
+                <i class="fas fa-check"></i> All meals included
+              </li>
+              <li data-i18n="feature_guide">
+                <i class="fas fa-check"></i> Expert guide
+              </li>
+            </ul>
+            <button class="book-button" data-i18n="btn_book">Book Now</button>
+          </div>
+        </div>
+
+        <!-- Package 2 -->
+        <div class="package-card" data-package="2">
+          <div class="package-image-wrapper">
+            <div class="package-image">
+              <i class="fas fa-mountain"></i>
+            </div>
+          </div>
+          <div class="package-content">
+            <div class="package-tag" data-i18n="tag_mountain">
+              Mountain Adventure
+            </div>
+            <h3 class="package-name" data-i18n="package2_name">
+              Alpine Peak Trek
+            </h3>
+            <p class="package-description" data-i18n="package2_desc">
+              Challenge yourself with a breathtaking journey through majestic
+              mountain ranges and remote villages.
+            </p>
+            <div class="package-details">
+              <span data-i18n="duration">Duration:</span>
+              <span data-i18n="package2_duration">10 Days</span> |
+              <span data-i18n="price">From:</span>
+              <span class="price">$1,599</span>
+            </div>
+            <ul class="package-features">
+              <li data-i18n="feature_hiking">
+                <i class="fas fa-check"></i> Expert hiking
+              </li>
+              <li data-i18n="feature_camping">
+                <i class="fas fa-check"></i> Mountain camping
+              </li>
+              <li data-i18n="feature_meals">
+                <i class="fas fa-check"></i> Gourmet meals
+              </li>
+              <li data-i18n="feature_guide">
+                <i class="fas fa-check"></i> Certified guides
+              </li>
+            </ul>
+            <button class="book-button" data-i18n="btn_book">Book Now</button>
+          </div>
+        </div>
+
+        <!-- Package 3 -->
+        <div class="package-card" data-package="3">
+          <div class="package-image-wrapper">
+            <div class="package-image">
+              <i class="fas fa-gopuram"></i>
+            </div>
+          </div>
+          <div class="package-content">
+            <div class="package-tag" data-i18n="tag_cultural">
+              Cultural Heritage
+            </div>
+            <h3 class="package-name" data-i18n="package3_name">
+              Ancient Civilizations Tour
+            </h3>
+            <p class="package-description" data-i18n="package3_desc">
+              Immerse yourself in the rich history and culture of ancient
+              civilizations across multiple continents.
+            </p>
+            <div class="package-details">
+              <span data-i18n="duration">Duration:</span>
+              <span data-i18n="package3_duration">12 Days</span> |
+              <span data-i18n="price">From:</span>
+              <span class="price">$1,899</span>
+            </div>
+            <ul class="package-features">
+              <li data-i18n="feature_museum">
+                <i class="fas fa-check"></i> Museum tours
+              </li>
+              <li data-i18n="feature_local">
+                <i class="fas fa-check"></i> Local experiences
+              </li>
+              <li data-i18n="feature_meals">
+                <i class="fas fa-check"></i> Traditional cuisine
+              </li>
+              <li data-i18n="feature_guide">
+                <i class="fas fa-check"></i> Historian guide
+              </li>
+            </ul>
+            <button class="book-button" data-i18n="btn_book">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section class="destinations" id="destinations">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="destinations_title">
+          Popular Destinations
+        </h2>
+        <p class="section-subtitle" data-i18n="destinations_subtitle">
+          Explore handpicked locations around the globe
+        </p>
+      </div>
+
+      <div class="destinations-grid">
+        <div class="destination-card">
+          <div class="destination-icon"><i class="fas fa-pagelines"></i></div>
+          <h3 data-i18n="dest_bali">Bali, Indonesia</h3>
+          <p data-i18n="dest_bali_desc">
+            Tropical paradise with stunning temples and beaches
+          </p>
+        </div>
+        <div class="destination-card">
+          <div class="destination-icon"><i class="fas fa-city"></i></div>
+          <h3 data-i18n="dest_paris">Paris, France</h3>
+          <p data-i18n="dest_paris_desc">
+            The city of love, art, and world-class cuisine
+          </p>
+        </div>
+        <div class="destination-card">
+          <div class="destination-icon"><i class="fas fa-cube"></i></div>
+          <h3 data-i18n="dest_tokyo">Tokyo, Japan</h3>
+          <p data-i18n="dest_tokyo_desc">
+            Modern marvels blend seamlessly with ancient traditions
+          </p>
+        </div>
+        <div class="destination-card">
+          <div class="destination-icon"><i class="fas fa-mountain"></i></div>
+          <h3 data-i18n="dest_swiss">Swiss Alps</h3>
+          <p data-i18n="dest_swiss_desc">
+            Snow-capped peaks and picturesque mountain villages
+          </p>
+        </div>
+        <div class="destination-card">
+          <div class="destination-icon"><i class="fas fa-landmark"></i></div>
+          <h3 data-i18n="dest_egypt">Cairo, Egypt</h3>
+          <p data-i18n="dest_egypt_desc">
+            Ancient wonders and timeless historical treasures
+          </p>
+        </div>
+        <div class="destination-card">
+          <div class="destination-icon"><i class="fas fa-water"></i></div>
+          <h3 data-i18n="dest_maldives">Maldives</h3>
+          <p data-i18n="dest_maldives_desc">
+            Crystal clear waters and luxury island resorts
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Travel Guides & Itineraries Section -->
+    <section class="itineraries" id="itineraries">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="itineraries_title">
+          Travel Guides & Itineraries
+        </h2>
+        <p class="section-subtitle" data-i18n="itineraries_subtitle">
+          Detailed guides for unforgettable journeys
+        </p>
+      </div>
+
+      <div class="itineraries-container">
+        <!-- Guide 1: Europe Tour -->
+        <div class="itinerary-card">
+          <div class="itinerary-header">
+            <h3 data-i18n="guide1_title">European Grand Tour</h3>
+            <span class="difficulty" data-i18n="difficulty_moderate"
+              >Moderate</span
+            >
+          </div>
+          <div class="itinerary-content">
+            <p data-i18n="guide1_desc">
+              A 14-day journey through Europe's most iconic cities
+            </p>
+            <div class="itinerary-details">
+              <span
+                ><i class="fas fa-clock"></i>
+                <span data-i18n="guide1_duration">14 Days</span></span
+              >
+              <span
+                ><i class="fas fa-map-marker-alt"></i>
+                <span data-i18n="guide1_cities">6 Cities</span></span
+              >
+            </div>
+            <div class="guide-itinerary">
+              <div class="day-item">
+                <strong data-i18n="day">Day 1:</strong>
+                <span data-i18n="guide1_day1"
+                  >Arrive in London, explore Big Ben and Westminster Abbey</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 4:</strong>
+                <span data-i18n="guide1_day4"
+                  >Paris - Eiffel Tower and Louvre Museum</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 8:</strong>
+                <span data-i18n="guide1_day8"
+                  >Amsterdam - Canal tours and Anne Frank House</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 10:</strong>
+                <span data-i18n="guide1_day10"
+                  >Berlin - Historical landmarks and museums</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 12:</strong>
+                <span data-i18n="guide1_day12"
+                  >Vienna - Imperial palaces and classical music</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 14:</strong>
+                <span data-i18n="guide1_day14"
+                  >Return home with unforgettable memories</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Guide 2: Southeast Asia Adventure -->
+        <div class="itinerary-card">
+          <div class="itinerary-header">
+            <h3 data-i18n="guide2_title">Southeast Asia Adventure</h3>
+            <span class="difficulty" data-i18n="difficulty_moderate"
+              >Moderate</span
+            >
+          </div>
+          <div class="itinerary-content">
+            <p data-i18n="guide2_desc">
+              Explore the exotic cultures and natural wonders of Southeast Asia
+            </p>
+            <div class="itinerary-details">
+              <span
+                ><i class="fas fa-clock"></i>
+                <span data-i18n="guide2_duration">10 Days</span></span
+              >
+              <span
+                ><i class="fas fa-map-marker-alt"></i>
+                <span data-i18n="guide2_cities">4 Countries</span></span
+              >
+            </div>
+            <div class="guide-itinerary">
+              <div class="day-item">
+                <strong data-i18n="day">Day 1-3:</strong>
+                <span data-i18n="guide2_day1"
+                  >Bangkok - Grand Palace and floating markets</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 4-5:</strong>
+                <span data-i18n="guide2_day4"
+                  >Siem Reap - Angkor Wat temples</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 6-7:</strong>
+                <span data-i18n="guide2_day6"
+                  >Phnom Penh - Historical and cultural sites</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 8-10:</strong>
+                <span data-i18n="guide2_day8"
+                  >Ho Chi Minh City - Vibrant streets and history</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Guide 3: South America Explorer -->
+        <div class="itinerary-card">
+          <div class="itinerary-header">
+            <h3 data-i18n="guide3_title">South America Explorer</h3>
+            <span class="difficulty" data-i18n="difficulty_challenging"
+              >Challenging</span
+            >
+          </div>
+          <div class="itinerary-content">
+            <p data-i18n="guide3_desc">
+              Discover the wild beauty of South American landscapes and cultures
+            </p>
+            <div class="itinerary-details">
+              <span
+                ><i class="fas fa-clock"></i>
+                <span data-i18n="guide3_duration">12 Days</span></span
+              >
+              <span
+                ><i class="fas fa-map-marker-alt"></i>
+                <span data-i18n="guide3_cities">3 Countries</span></span
+              >
+            </div>
+            <div class="guide-itinerary">
+              <div class="day-item">
+                <strong data-i18n="day">Day 1-2:</strong>
+                <span data-i18n="guide3_day1"
+                  >Lima - Explore Peru's capital and cuisine</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 3-5:</strong>
+                <span data-i18n="guide3_day3"
+                  >Machu Picchu trek and Inca trails</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 6-8:</strong>
+                <span data-i18n="guide3_day6"
+                  >La Paz, Bolivia - High altitude adventure</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 9-12:</strong>
+                <span data-i18n="guide3_day9"
+                  >Amazon rainforest expedition from Brazil</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Guide 4: Africa Safari Quest -->
+        <div class="itinerary-card">
+          <div class="itinerary-header">
+            <h3 data-i18n="guide4_title">Africa Safari Quest</h3>
+            <span class="difficulty" data-i18n="difficulty_easy">Easy</span>
+          </div>
+          <div class="itinerary-content">
+            <p data-i18n="guide4_desc">
+              Ultimate wildlife and natural wonder experience in East Africa
+            </p>
+            <div class="itinerary-details">
+              <span
+                ><i class="fas fa-clock"></i>
+                <span data-i18n="guide4_duration">9 Days</span></span
+              >
+              <span
+                ><i class="fas fa-map-marker-alt"></i>
+                <span data-i18n="guide4_cities">3 Locations</span></span
+              >
+            </div>
+            <div class="guide-itinerary">
+              <div class="day-item">
+                <strong data-i18n="day">Day 1:</strong>
+                <span data-i18n="guide4_day1"
+                  >Nairobi - Kenya gateway city</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 2-4:</strong>
+                <span data-i18n="guide4_day2"
+                  >Maasai Mara - Big Five safari adventure</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 5-7:</strong>
+                <span data-i18n="guide4_day5"
+                  >Serengeti - Wildebeest migration and wildlife</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 8-9:</strong>
+                <span data-i18n="guide4_day8"
+                  >Kilimanjaro foothills relaxation</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Guide 5: Arctic Expedition -->
+        <div class="itinerary-card">
+          <div class="itinerary-header">
+            <h3 data-i18n="guide5_title">Arctic Expedition</h3>
+            <span class="difficulty" data-i18n="difficulty_challenging"
+              >Challenging</span
+            >
+          </div>
+          <div class="itinerary-content">
+            <p data-i18n="guide5_desc">
+              Experience the extreme beauty of the Arctic region
+            </p>
+            <div class="itinerary-details">
+              <span
+                ><i class="fas fa-clock"></i>
+                <span data-i18n="guide5_duration">8 Days</span></span
+              >
+              <span
+                ><i class="fas fa-map-marker-alt"></i>
+                <span data-i18n="guide5_cities">2 Locations</span></span
+              >
+            </div>
+            <div class="guide-itinerary">
+              <div class="day-item">
+                <strong data-i18n="day">Day 1-2:</strong>
+                <span data-i18n="guide5_day1"
+                  >Reykjavik, Iceland - Blue lagoon and geysers</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 3-4:</strong>
+                <span data-i18n="guide5_day3"
+                  >Northern lights hunting and glaciers</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 5-6:</strong>
+                <span data-i18n="guide5_day5"
+                  >Norwegian Arctic - Tromsø ice hotel experience</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 7-8:</strong>
+                <span data-i18n="guide5_day7"
+                  >Dog sledding and Sami culture in Lapland</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Guide 6: Mediterranean Coastal Trail -->
+        <div class="itinerary-card">
+          <div class="itinerary-header">
+            <h3 data-i18n="guide6_title">Mediterranean Coastal Trail</h3>
+            <span class="difficulty" data-i18n="difficulty_easy">Easy</span>
+          </div>
+          <div class="itinerary-content">
+            <p data-i18n="guide6_desc">
+              Luxury and relaxation along the beautiful Mediterranean coast
+            </p>
+            <div class="itinerary-details">
+              <span
+                ><i class="fas fa-clock"></i>
+                <span data-i18n="guide6_duration">11 Days</span></span
+              >
+              <span
+                ><i class="fas fa-map-marker-alt"></i>
+                <span data-i18n="guide6_cities">5 Countries</span></span
+              >
+            </div>
+            <div class="guide-itinerary">
+              <div class="day-item">
+                <strong data-i18n="day">Day 1-2:</strong>
+                <span data-i18n="guide6_day1"
+                  >Barcelona, Spain - Sagrada Familia and beaches</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 3-4:</strong>
+                <span data-i18n="guide6_day3"
+                  >Côte d'Azur, France - Nice and Monaco</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 5-7:</strong>
+                <span data-i18n="guide6_day5"
+                  >Italian Riviera - Cinque Terre and Portofino</span
+                >
+              </div>
+              <div class="day-item">
+                <strong data-i18n="day">Day 8-11:</strong>
+                <span data-i18n="guide6_day8"
+                  >Greek Islands - Santorini and Mykonos luxury</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="features_title">
+          Why Choose TravelHub?
+        </h2>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fas fa-handshake"></i></div>
+          <h3 data-i18n="feature1_title">Expert Guides</h3>
+          <p data-i18n="feature1_desc">
+            Our experienced guides ensure unforgettable experiences
+          </p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3 data-i18n="feature2_title">Safety First</h3>
+          <p data-i18n="feature2_desc">
+            Your safety and security are our top priorities
+          </p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fas fa-wallet"></i></div>
+          <h3 data-i18n="feature3_title">Best Value</h3>
+          <p data-i18n="feature3_desc">
+            Competitive prices with premium quality service
+          </p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fas fa-headset"></i></div>
+          <h3 data-i18n="feature4_title">24/7 Support</h3>
+          <p data-i18n="feature4_desc">
+            Round-the-clock customer support in multiple languages
+          </p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fas fa-users"></i></div>
+          <h3 data-i18n="feature5_title">Community</h3>
+          <p data-i18n="feature5_desc">
+            Join thousands of satisfied travelers worldwide
+          </p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fas fa-star"></i></div>
+          <h3 data-i18n="feature6_title">Verified Reviews</h3>
+          <p data-i18n="feature6_desc">
+            Transparent ratings from real travelers
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="contact_title">Get in Touch</h2>
+        <p class="section-subtitle" data-i18n="contact_subtitle">
+          Have questions? We're here to help!
+        </p>
+      </div>
+
+      <div class="contact-container">
+        <form class="contact-form">
+          <div class="form-group">
+            <input
+              type="text"
+              placeholder="Your Name"
+              data-i18n="form_name"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <input
+              type="email"
+              placeholder="Your Email"
+              data-i18n="form_email"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <textarea
+              placeholder="Your Message"
+              rows="5"
+              data-i18n="form_message"
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="submit-button" data-i18n="form_submit">
+            Send Message
+          </button>
+        </form>
+
+        <div class="contact-info">
+          <h3 data-i18n="contact_info">Contact Information</h3>
+          <div class="info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <strong data-i18n="contact_address">Address</strong>
+              <p data-i18n="contact_address_value">
+                123 Travel Street, Adventure City, AC 12345
+              </p>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <strong data-i18n="contact_phone">Phone</strong>
+              <p>+1 (555) 123-4567</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <strong data-i18n="contact_email">Email</strong>
+              <p>hello@travelhub.com</p>
+            </div>
+          </div>
+          <div class="social-links">
+            <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4><i class="fas fa-globe"></i> TravelHub</h4>
+          <p data-i18n="footer_tagline">
+            Discover the world with confidence and passion
+          </p>
+        </div>
+        <div class="footer-section">
+          <h4 data-i18n="footer_links">Quick Links</h4>
+          <ul>
+            <li><a href="#" data-i18n="footer_about">About Us</a></li>
+            <li><a href="#" data-i18n="footer_privacy">Privacy Policy</a></li>
+            <li><a href="#" data-i18n="footer_terms">Terms of Service</a></li>
+            <li><a href="#" data-i18n="footer_faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4 data-i18n="footer_newsletter">Newsletter</h4>
+          <p data-i18n="footer_newsletter_desc">
+            Subscribe to get exclusive deals and updates
+          </p>
+          <div class="newsletter-form">
+            <input
+              type="email"
+              placeholder="Your email"
+              data-i18n="form_email"
+            />
+            <button type="submit" data-i18n="btn_subscribe">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer_copyright">
+          &copy; 2026 TravelHub. All rights reserved. | Premium Travel
+          Experiences Worldwide
+        </p>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+  </body>
+</html>

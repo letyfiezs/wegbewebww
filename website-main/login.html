@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelHub Login - Sign In</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .auth-box {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideUp 0.5s ease forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .auth-header {
+            background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .auth-header i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .auth-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .auth-header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #6b7280;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .auth-tab:hover {
+            color: #3b82f6;
+        }
+
+        .auth-tab.active {
+            color: #3b82f6;
+        }
+
+        .auth-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+        }
+
+        .auth-content {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .remember-forgot input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            margin-right: 0.5rem;
+        }
+
+        .forgot-password {
+            color: #3b82f6;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .auth-footer {
+            text-align: center;
+            padding-top: 1rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .auth-footer a {
+            color: #3b82f6;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .demo-hint {
+            background: #dbeafe;
+            border-left: 4px solid #3b82f6;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: #1e40af;
+        }
+
+        .form-tabs-content {
+            display: none;
+        }
+
+        .form-tabs-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+        }
+
+        .success-message {
+            color: #10b981;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+        }
+
+        @media (max-width: 480px) {
+            .auth-box {
+                margin: 1rem;
+            }
+
+            .auth-header {
+                padding: 1.5rem;
+            }
+
+            .auth-header h1 {
+                font-size: 1.4rem;
+            }
+
+            .auth-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <i class="fas fa-globe"></i>
+                <h1>TravelHub</h1>
+                <p>Sign In to Your Account</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="client">
+                    <i class="fas fa-user"></i> Client Login
+                </button>
+                <button class="auth-tab" data-tab="admin">
+                    <i class="fas fa-lock"></i> Admin Login
+                </button>
+            </div>
+
+            <div class="auth-content">
+                <!-- Client Login Tab -->
+                <div class="form-tabs-content active" id="client-tab">
+                    <div class="demo-hint">
+                        <strong>Demo Account:</strong> Email: client@example.com | Password: client123
+                    </div>
+                    <form id="client-login-form">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="client-email" placeholder="Enter your email" required>
+                            <span class="error-message" id="client-email-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="client-password" placeholder="Enter your password" required>
+                            <span class="error-message" id="client-password-error"></span>
+                        </div>
+                        <div class="remember-forgot">
+                            <label>
+                                <input type="checkbox" id="client-remember"> Remember me
+                            </label>
+                            <a class="forgot-password" onclick="alert('Password reset feature coming soon!')">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="submit-btn">Sign In as Client</button>
+                    </form>
+
+                    <div class="auth-footer">
+                        Don't have an account? <a onclick="toggleTab('signup')">Sign up here</a>
+                    </div>
+                </div>
+
+                <!-- Admin Login Tab -->
+                <div class="form-tabs-content" id="admin-tab">
+                    <div class="demo-hint">
+                        <strong>Demo Admin:</strong> Email: admin@travelhub.com | Password: admin123
+                    </div>
+                    <form id="admin-login-form">
+                        <div class="form-group">
+                            <label>Admin Email</label>
+                            <input type="email" id="admin-email" placeholder="Enter admin email" required>
+                            <span class="error-message" id="admin-email-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="admin-password" placeholder="Enter password" required>
+                            <span class="error-message" id="admin-password-error"></span>
+                        </div>
+                        <div class="remember-forgot">
+                            <label>
+                                <input type="checkbox" id="admin-remember"> Remember me
+                            </label>
+                            <a class="forgot-password" onclick="alert('Contact your administrator for password reset')">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="submit-btn">Sign In as Admin</button>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p style="color: #6b7280; font-size: 0.85rem;">Only administrators can access this section</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        const tabs = document.querySelectorAll('.auth-tab');
+        const forms = document.querySelectorAll('.form-tabs-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabName = tab.getAttribute('data-tab');
+                switchTab(tabName);
+            });
+        });
+
+        function switchTab(tabName) {
+            tabs.forEach(t => t.classList.remove('active'));
+            forms.forEach(f => f.classList.remove('active'));
+
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+        }
+
+        function toggleTab(tab) {
+            switchTab(tab);
+        }
+
+        // Client Login
+        document.getElementById('client-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('client-email').value;
+            const password = document.getElementById('client-password').value;
+            const remember = document.getElementById('client-remember').checked;
+
+            // Validate
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // Demo credentials
+            if ((email === 'client@example.com' || email === 'user@example.com') && password === 'client123') {
+                // Store user info
+                const userData = {
+                    id: Date.now(),
+                    name: email.split('@')[0],
+                    email: email,
+                    userType: 'client',
+                    loginTime: new Date()
+                };
+
+                localStorage.setItem('userLoggedIn', JSON.stringify(userData));
+                if (remember) {
+                    localStorage.setItem('rememberEmail', email);
+                }
+
+                window.location.href = 'index.html';
+            } else {
+                document.getElementById('client-email-error').textContent = 'Invalid email or password';
+                document.getElementById('client-password-error').textContent = 'Invalid email or password';
+                setTimeout(() => {
+                    document.getElementById('client-email-error').textContent = '';
+                    document.getElementById('client-password-error').textContent = '';
+                }, 3000);
+            }
+        });
+
+        // Admin Login
+        document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('admin-email').value;
+            const password = document.getElementById('admin-password').value;
+            const remember = document.getElementById('admin-remember').checked;
+
+            // Validate
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // Demo credentials
+            if (email === 'admin@travelhub.com' && password === 'admin123') {
+                // Store admin info
+                const adminData = {
+                    id: Date.now(),
+                    name: 'Admin User',
+                    email: email,
+                    userType: 'admin',
+                    role: 'Super Admin',
+                    loginTime: new Date()
+                };
+
+                localStorage.setItem('adminLoggedIn', JSON.stringify(adminData));
+                if (remember) {
+                    localStorage.setItem('rememberEmail', email);
+                }
+
+                window.location.href = 'admin.html';
+            } else {
+                document.getElementById('admin-email-error').textContent = 'Invalid admin credentials';
+                document.getElementById('admin-password-error').textContent = 'Invalid admin credentials';
+                setTimeout(() => {
+                    document.getElementById('admin-email-error').textContent = '';
+                    document.getElementById('admin-password-error').textContent = '';
+                }, 3000);
+            }
+        });
+
+        // Load remembered email
+        window.addEventListener('load', () => {
+            const rememberedEmail = localStorage.getItem('rememberEmail');
+            if (rememberedEmail) {
+                // Populate email in the appropriate tab
+                if (rememberedEmail.includes('admin')) {
+                    document.getElementById('admin-email').value = rememberedEmail;
+                } else {
+                    document.getElementById('client-email').value = rememberedEmail;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

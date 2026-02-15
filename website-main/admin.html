@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TravelHub Admin Panel</title>
+    <link rel="stylesheet" href="admin-style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Login Page -->
+    <div class="login-container" id="login-container">
+      <div class="login-box">
+        <div class="login-header">
+          <i class="fas fa-lock"></i>
+          <h1>TravelHub Admin</h1>
+          <p>Admin Panel Login</p>
+        </div>
+        <form id="login-form" class="login-form">
+          <div class="form-group">
+            <label>Username</label>
+            <input
+              type="text"
+              id="username"
+              placeholder="Enter username"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter password"
+              required
+            />
+          </div>
+          <div class="remember-me">
+            <input type="checkbox" id="remember" name="remember" />
+            <label for="remember">Remember me</label>
+          </div>
+          <button type="submit" class="login-btn">Login</button>
+          <p class="login-hint">Demo: admin / admin123</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard" id="admin-dashboard" style="display: none">
+      <!-- Sidebar -->
+      <aside class="admin-sidebar">
+        <div class="sidebar-header">
+          <h2><i class="fas fa-globe"></i> TravelHub</h2>
+          <p class="admin-title">Admin Panel</p>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active" data-section="dashboard">
+            <i class="fas fa-chart-line"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="#" class="nav-item" data-section="packages">
+            <i class="fas fa-suitcase"></i>
+            <span>Travel Packages</span>
+          </a>
+          <a href="#" class="nav-item" data-section="destinations">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Destinations</span>
+          </a>
+          <a href="#" class="nav-item" data-section="itineraries">
+            <i class="fas fa-route"></i>
+            <span>Itineraries</span>
+          </a>
+          <a href="#" class="nav-item" data-section="bookings">
+            <i class="fas fa-calendar-check"></i>
+            <span>Bookings</span>
+          </a>
+          <a href="#" class="nav-item" data-section="messages">
+            <i class="fas fa-envelope"></i>
+            <span>Messages</span>
+          </a>
+          <a href="#" class="nav-item" data-section="users">
+            <i class="fas fa-users"></i>
+            <span>Users</span>
+          </a>
+          <a href="#" class="nav-item" data-section="settings">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          <button id="logout-btn" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="admin-main">
+        <!-- Top Bar -->
+        <div class="admin-topbar">
+          <div class="topbar-left">
+            <button class="menu-toggle" id="menu-toggle">
+              <i class="fas fa-bars"></i>
+            </button>
+            <h2 id="page-title">Dashboard</h2>
+          </div>
+          <div class="topbar-right">
+            <div class="search-box">
+              <input type="text" placeholder="Search..." />
+              <i class="fas fa-search"></i>
+            </div>
+            <a href="index.html" class="btn-primary" title="View Website">
+              <i class="fas fa-globe"></i> View Website
+            </a>
+            <div class="admin-profile">
+              <img src="https://via.placeholder.com/40" alt="Admin" />
+              <span id="admin-name">Admin User</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content Sections -->
+        <div class="admin-content">
+          <!-- Dashboard Section -->
+          <section id="dashboard-section" class="content-section active">
+            <div class="dashboard-stats">
+              <div class="stat-card">
+                <div class="stat-icon" style="background: #3b82f6">
+                  <i class="fas fa-suitcase"></i>
+                </div>
+                <div class="stat-info">
+                  <h3>Total Packages</h3>
+                  <p class="stat-number">12</p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon" style="background: #10b981">
+                  <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="stat-info">
+                  <h3>Total Bookings</h3>
+                  <p class="stat-number">245</p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon" style="background: #f59e0b">
+                  <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="stat-info">
+                  <h3>Revenue</h3>
+                  <p class="stat-number">$45,230</p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon" style="background: #ef4444">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div class="stat-info">
+                  <h3>New Messages</h3>
+                  <p class="stat-number">18</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-grid">
+              <div class="dashboard-box">
+                <h3>Recent Bookings</h3>
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Booking ID</th>
+                      <th>Package</th>
+                      <th>Customer</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>#BK001</td>
+                      <td>Caribbean Island Escape</td>
+                      <td>John Doe</td>
+                      <td>
+                        <span class="badge badge-success">Confirmed</span>
+                      </td>
+                      <td>Feb 14, 2026</td>
+                    </tr>
+                    <tr>
+                      <td>#BK002</td>
+                      <td>Alpine Peak Trek</td>
+                      <td>Jane Smith</td>
+                      <td><span class="badge badge-warning">Pending</span></td>
+                      <td>Feb 13, 2026</td>
+                    </tr>
+                    <tr>
+                      <td>#BK003</td>
+                      <td>Ancient Civilizations Tour</td>
+                      <td>Mike Johnson</td>
+                      <td>
+                        <span class="badge badge-success">Confirmed</span>
+                      </td>
+                      <td>Feb 12, 2026</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="dashboard-box">
+                <h3>Activity Overview</h3>
+                <div class="activity-list">
+                  <div class="activity-item">
+                    <div class="activity-icon success">
+                      <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="activity-content">
+                      <p><strong>New booking confirmed</strong></p>
+                      <small>2 hours ago</small>
+                    </div>
+                  </div>
+                  <div class="activity-item">
+                    <div class="activity-icon info">
+                      <i class="fas fa-comment-dots"></i>
+                    </div>
+                    <div class="activity-content">
+                      <p><strong>Message from customer</strong></p>
+                      <small>4 hours ago</small>
+                    </div>
+                  </div>
+                  <div class="activity-item">
+                    <div class="activity-icon success">
+                      <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <div class="activity-content">
+                      <p><strong>New package added</strong></p>
+                      <small>1 day ago</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Packages Section -->
+          <section id="packages-section" class="content-section">
+            <div class="section-header">
+              <h2>Travel Packages</h2>
+              <button class="btn-primary" id="add-package-btn">
+                <i class="fas fa-plus"></i> Add Package
+              </button>
+            </div>
+
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Package Name</th>
+                  <th>Duration</th>
+                  <th>Price</th>
+                  <th>Category</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Caribbean Island Escape</td>
+                  <td>7 Days</td>
+                  <td>$1,299</td>
+                  <td>Tropical</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <button class="btn-icon" title="Edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn-icon delete" title="Delete">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Alpine Peak Trek</td>
+                  <td>10 Days</td>
+                  <td>$1,599</td>
+                  <td>Mountain</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <button class="btn-icon" title="Edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn-icon delete" title="Delete">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Ancient Civilizations Tour</td>
+                  <td>12 Days</td>
+                  <td>$1,899</td>
+                  <td>Cultural</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <button class="btn-icon" title="Edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn-icon delete" title="Delete">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- Destinations Section -->
+          <section id="destinations-section" class="content-section">
+            <div class="section-header">
+              <h2>Destinations</h2>
+              <button class="btn-primary" id="add-destination-btn">
+                <i class="fas fa-plus"></i> Add Destination
+              </button>
+            </div>
+
+            <div class="destinations-grid">
+              <div class="destination-item">
+                <div class="dest-icon">🏝️</div>
+                <h4>Bali, Indonesia</h4>
+                <p>Tropical paradise with stunning temples</p>
+                <div class="dest-actions">
+                  <button class="btn-small">Edit</button>
+                  <button class="btn-small danger">Delete</button>
+                </div>
+              </div>
+              <div class="destination-item">
+                <div class="dest-icon">🗼</div>
+                <h4>Paris, France</h4>
+                <p>The city of love and art</p>
+                <div class="dest-actions">
+                  <button class="btn-small">Edit</button>
+                  <button class="btn-small danger">Delete</button>
+                </div>
+              </div>
+              <div class="destination-item">
+                <div class="dest-icon">🗾</div>
+                <h4>Tokyo, Japan</h4>
+                <p>Modern marvels with ancient traditions</p>
+                <div class="dest-actions">
+                  <button class="btn-small">Edit</button>
+                  <button class="btn-small danger">Delete</button>
+                </div>
+              </div>
+              <div class="destination-item">
+                <div class="dest-icon">⛰️</div>
+                <h4>Swiss Alps</h4>
+                <p>Snow-capped peaks and mountain villages</p>
+                <div class="dest-actions">
+                  <button class="btn-small">Edit</button>
+                  <button class="btn-small danger">Delete</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Itineraries Section -->
+          <section id="itineraries-section" class="content-section">
+            <div class="section-header">
+              <h2>Itineraries</h2>
+              <button class="btn-primary" id="add-itinerary-btn">
+                <i class="fas fa-plus"></i> Add Itinerary
+              </button>
+            </div>
+
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Itinerary Name</th>
+                  <th>Duration</th>
+                  <th>Difficulty</th>
+                  <th>Days Planned</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>European Grand Tour</td>
+                  <td>14 Days</td>
+                  <td>Moderate</td>
+                  <td>6 Cities</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <button class="btn-icon" title="Edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn-icon delete" title="Delete">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Southeast Asia Adventure</td>
+                  <td>10 Days</td>
+                  <td>Moderate</td>
+                  <td>4 Countries</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <button class="btn-icon" title="Edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn-icon delete" title="Delete">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>African Safari Quest</td>
+                  <td>9 Days</td>
+                  <td>Easy</td>
+                  <td>3 Locations</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <button class="btn-icon" title="Edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn-icon delete" title="Delete">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- Bookings Section -->
+          <section id="bookings-section" class="content-section">
+            <div class="section-header">
+              <h2>Bookings & Reservations</h2>
+              <div class="filter-group">
+                <select id="booking-filter">
+                  <option value="all">All Status</option>
+                  <option value="confirmed">Confirmed</option>
+                  <option value="pending">Pending</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+            </div>
+
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Customer</th>
+                  <th>Package</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#BK001</td>
+                  <td>John Doe</td>
+                  <td>Caribbean Island Escape</td>
+                  <td>Mar 15, 2026</td>
+                  <td>$1,299</td>
+                  <td><span class="badge badge-success">Confirmed</span></td>
+                  <td>
+                    <button class="btn-icon" title="View">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn-icon delete" title="Cancel">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>#BK002</td>
+                  <td>Jane Smith</td>
+                  <td>Alpine Peak Trek</td>
+                  <td>Apr 20, 2026</td>
+                  <td>$1,599</td>
+                  <td><span class="badge badge-warning">Pending</span></td>
+                  <td>
+                    <button class="btn-icon" title="View">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn-icon delete" title="Cancel">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- Messages Section -->
+          <section id="messages-section" class="content-section">
+            <div class="section-header">
+              <h2>Contact Messages</h2>
+              <div class="filter-group">
+                <select id="message-filter">
+                  <option value="all">All Messages</option>
+                  <option value="unread">Unread</option>
+                  <option value="read">Read</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="messages-list">
+              <div class="message-item unread">
+                <div class="message-header">
+                  <h4>Sarah Johnson</h4>
+                  <span class="message-date">Feb 14, 2026</span>
+                </div>
+                <p class="message-subject">Inquiry about Alpine Peak Trek</p>
+                <p class="message-preview">
+                  I'm interested in learning more about the Alpine Peak Trek
+                  package...
+                </p>
+                <div class="message-actions">
+                  <button class="btn-small">Reply</button>
+                  <button class="btn-small">Mark as Read</button>
+                  <button class="btn-small danger">Delete</button>
+                </div>
+              </div>
+
+              <div class="message-item read">
+                <div class="message-header">
+                  <h4>Mike Wilson</h4>
+                  <span class="message-date">Feb 13, 2026</span>
+                </div>
+                <p class="message-subject">Booking Confirmation Request</p>
+                <p class="message-preview">
+                  Can you confirm my booking for the Caribbean Island Escape?
+                </p>
+                <div class="message-actions">
+                  <button class="btn-small">Reply</button>
+                  <button class="btn-small">Archive</button>
+                  <button class="btn-small danger">Delete</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Users Section -->
+          <section id="users-section" class="content-section">
+            <div class="section-header">
+              <h2>Users</h2>
+              <button class="btn-primary" id="add-user-btn">
+                <i class="fas fa-plus"></i> Add User
+              </button>
+            </div>
+
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Joined</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Admin User</td>
+                  <td>admin@travelhub.com</td>
+                  <td>Administrator</td>
+                  <td>Jan 1, 2026</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <button class="btn-icon" title="Edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn-icon delete" title="Delete">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>John Operator</td>
+                  <td>operator@travelhub.com</td>
+                  <td>Operator</td>
+                  <td>Jan 15, 2026</td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td>
+                    <button class="btn-icon" title="Edit">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn-icon delete" title="Delete">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- Settings Section -->
+          <section id="settings-section" class="content-section">
+            <div class="section-header">
+              <h2>Settings</h2>
+            </div>
+
+            <div class="settings-group">
+              <h3>General Settings</h3>
+              <div class="setting-item">
+                <label>Company Name</label>
+                <input type="text" value="TravelHub" class="form-control" />
+              </div>
+              <div class="setting-item">
+                <label>Email Address</label>
+                <input
+                  type="email"
+                  value="hello@travelhub.com"
+                  class="form-control"
+                />
+              </div>
+              <div class="setting-item">
+                <label>Phone Number</label>
+                <input
+                  type="tel"
+                  value="+1 (555) 123-4567"
+                  class="form-control"
+                />
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <h3>Currency & Location</h3>
+              <div class="setting-item">
+                <label>Currency</label>
+                <select class="form-control">
+                  <option>USD - US Dollar</option>
+                  <option>EUR - Euro</option>
+                  <option>GBP - British Pound</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label>Timezone</label>
+                <select class="form-control">
+                  <option>UTC-8 (PST)</option>
+                  <option>UTC-5 (EST)</option>
+                  <option>UTC (GMT)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <h3>Security</h3>
+              <div class="setting-item">
+                <label>Change Password</label>
+                <input
+                  type="password"
+                  placeholder="New Password"
+                  class="form-control"
+                />
+              </div>
+              <button class="btn-primary">Save Settings</button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="admin-script.js"></script>
+  </body>
+</html>
